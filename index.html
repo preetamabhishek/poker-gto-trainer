@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GTO Push/Fold Trainer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1>GTO Push/Fold Trainer</h1>
+            <div class="stats">Score: <span id="score">0</span> / <span id="total">0</span></div>
+        </header>
+
+        <!-- Filters -->
+        <div class="controls">
+            <select id="stack-select">
+                <option value="all">All Stacks (10, 15, 25 BB)</option>
+                <option value="10">10 BB or less</option>
+                <option value="15">~15 BB</option>
+                <option value="25">25 BB</option>
+            </select>
+
+            <select id="mode-select">
+                <option value="all">All Scenarios</option>
+                <option value="RFI">Folded to You (RFI)</option>
+                <option value="VS_OPEN">Facing an Open Raise</option>
+                <option value="VS_LIMP">Facing a Limper</option>
+            </select>
+        </div>
+
+        <!-- Poker Table Scenario Box -->
+        <div class="table-card">
+            <div class="badges">
+                <span class="badge" id="hero-pos">BTN</span>
+                <span class="badge stack" id="hero-stack">10 BB</span>
+            </div>
+            
+            <p class="action-prompt" id="action-prompt">Folded to you on the Button.</p>
+            
+            <div class="hand-display" id="hero-hand">A♠ 7♦</div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="action-buttons" id="action-buttons">
+            <button class="btn fold" onclick="submitAnswer('FOLD')">Fold</button>
+            <button class="btn call" id="btn-call" onclick="submitAnswer('CALL')">Call / Limp</button>
+            <button class="btn raise" id="btn-raise" onclick="submitAnswer('RAISE')">Min-Raise (2x)</button>
+            <button class="btn shove" onclick="submitAnswer('SHOVE')">All-In (Shove)</button>
+        </div>
+
+        <!-- Feedback & Threshold Display -->
+        <div class="feedback-box hidden" id="feedback-box">
+            <h2 id="feedback-title">Optimal!</h2>
+            <p id="feedback-explanation"></p>
+            <div class="threshold-box">
+                <strong>GTO Threshold for this spot:</strong>
+                <p id="threshold-text"></p>
+            </div>
+            <button class="btn next" onclick="nextHand()">Next Hand →</button>
+        </div>
+    </div>
+
+    <script src="gtoData.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
