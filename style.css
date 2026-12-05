@@ -140,3 +140,219 @@ select {
 }
 
 .threshold-box strong { color: #f8fafc; display: block; margin-bottom: 4px; }
+
+/* Stats & Leak Tracker Styles */
+.btn-stats {
+    background: #1e293b;
+    color: #38bdf8;
+    border: 1px solid #334155;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 0.85rem;
+    cursor: pointer;
+}
+
+.stats-panel {
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 16px;
+}
+
+.stats-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.stats-header h3 { font-size: 1rem; color: #f8fafc; }
+
+.btn-reset {
+    background: #7f1d1d;
+    color: #fecaca;
+    border: none;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    cursor: pointer;
+}
+
+.biggest-leak-banner {
+    background: #0f172a;
+    border-left: 4px solid #f59e0b;
+    padding: 10px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    color: #fde68a;
+    margin-bottom: 14px;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.stats-panel h4 {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    color: #94a3b8;
+    margin-bottom: 6px;
+}
+
+.stats-panel ul {
+    list-style: none;
+    font-size: 0.85rem;
+}
+
+.stats-panel li {
+    display: flex;
+    justify-content: space-between;
+    padding: 4px 0;
+    border-bottom: 1px solid #334155;
+    color: #e2e8f0;
+}
+
+.stat-good { color: #10b981; font-weight: bold; }
+.stat-mid { color: #f59e0b; font-weight: bold; }
+.stat-bad { color: #ef4444; font-weight: bold; }
+
+/* Visual 8-Max Poker Table */
+.poker-oval {
+    position: relative;
+    width: 260px;
+    height: 115px;
+    margin: 14px auto 22px auto;
+    background: radial-gradient(ellipse at center, #15803d 0%, #064e3b 100%);
+    border: 5px solid #334155;
+    border-radius: 60px;
+    box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.6);
+}
+
+.seat {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    background: #0f172a;
+    color: #94a3b8;
+    border: 1.5px solid #475569;
+    border-radius: 12px;
+    padding: 2px 7px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* Highlight Hero's active seat */
+.seat.hero {
+    background: #f59e0b;
+    color: #0f172a;
+    border-color: #fef08a;
+    box-shadow: 0 0 10px rgba(245, 158, 11, 0.8);
+    transform: translate(-50%, -50%) scale(1.12);
+    z-index: 2;
+}
+
+/* Dealer Button badge next to BTN */
+.dealer-btn {
+    position: absolute;
+    top: 66%;
+    left: 74%;
+    background: #ffffff;
+    color: #0f172a;
+    font-size: 0.6rem;
+    font-weight: 900;
+    width: 15px;
+    height: 15px;
+    line-height: 15px;
+    text-align: center;
+    border-radius: 50%;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.6);
+}
+
+/* 8-Max Seat Coordinates around the Oval */
+.pos-UTG  { top: 0%;   left: 28%; }
+.pos-UTG1 { top: 0%;   left: 55%; }
+.pos-LJ   { top: 18%;  left: 88%; }
+.pos-HJ   { top: 55%;  left: 100%; }
+.pos-CO   { top: 90%;  left: 84%; }
+.pos-BTN  { top: 100%; left: 55%; }
+.pos-SB   { top: 100%; left: 26%; }
+.pos-BB   { top: 55%;  left: 0%; }
+
+/* Villain Seat Highlight on Poker Table */
+.seat.villain {
+    background: #dc2626;
+    color: #ffffff;
+    border-color: #fca5a5;
+    box-shadow: 0 0 8px rgba(239, 68, 68, 0.8);
+    z-index: 2;
+}
+
+.seat.villain-limp {
+    background: #0284c7;
+    color: #ffffff;
+    border-color: #7dd3fc;
+}
+
+/* 13x13 GTO Hand Range Matrix */
+.chart-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin: 14px 0 8px 0;
+    font-size: 0.75rem;
+    color: #cbd5e1;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.legend-box {
+    width: 11px;
+    height: 11px;
+    border-radius: 2px;
+}
+
+.range-grid {
+    display: grid;
+    grid-template-columns: repeat(13, 1fr);
+    gap: 2px;
+    background: #0f172a;
+    padding: 4px;
+    border-radius: 8px;
+    border: 1px solid #334155;
+}
+
+.grid-cell {
+    aspect-ratio: 1 / 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.56rem;
+    font-weight: 700;
+    border-radius: 2px;
+    color: rgba(255, 255, 255, 0.85);
+    user-select: none;
+}
+
+.cell-SHOVE { background: #dc2626; }
+.cell-RAISE { background: #d97706; }
+.cell-CALL  { background: #0284c7; }
+.cell-FOLD  { background: #1e293b; color: #475569; }
+
+/* Highlight the exact hand you just played */
+.grid-cell.current-hand {
+    outline: 2px solid #facc15;
+    box-shadow: 0 0 6px #facc15;
+    color: #ffffff;
+    transform: scale(1.18);
+    z-index: 3;
+}

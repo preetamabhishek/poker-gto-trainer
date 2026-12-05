@@ -8,10 +8,45 @@
 </head>
 <body>
     <div class="app-container">
-        <header>
-            <h1>GTO Push/Fold Trainer</h1>
-            <div class="stats">Score: <span id="score">0</span> / <span id="total">0</span></div>
+                <header>
+            <div>
+                <h1>GTO Push/Fold Trainer</h1>
+                <div class="stats">
+                    Score: <span id="score">0</span> / <span id="total">0</span> 
+                    (<span id="accuracy">0%</span>)
+                </div>
+            </div>
+            <button class="btn-stats" onclick="toggleStats()">📊 Leaks</button>
         </header>
+
+        <!-- Collapsible Leak Tracker Panel -->
+        <div class="stats-panel hidden" id="stats-panel">
+            <div class="stats-header">
+                <h3>Your Performance & Leaks</h3>
+                <button class="btn-reset" onclick="resetStats()">Reset</button>
+            </div>
+            
+            <div class="biggest-leak-banner" id="biggest-leak">
+                Play at least 3 hands in a spot to detect leaks!
+            </div>
+
+            <div class="stats-grid">
+                <div>
+                    <h4>By Stack Size</h4>
+                    <ul id="stack-stats"></ul>
+                </div>
+                <div>
+                    <h4>By Position</h4>
+                    <ul id="pos-stats"></ul>
+                </div>
+            </div>
+
+            <div class="mode-stats-section">
+                <h4>By Scenario Mode</h4>
+                <ul id="mode-stats"></ul>
+            </div>
+        </div>
+
 
         <!-- Filters -->
         <div class="controls">
@@ -27,6 +62,7 @@
                 <option value="RFI">Folded to You (RFI)</option>
                 <option value="VS_OPEN">Facing an Open Raise</option>
                 <option value="VS_LIMP">Facing a Limper</option>
+                <option value="ICM">ICM / Final Table Bubble</option>
             </select>
         </div>
 
@@ -36,6 +72,9 @@
                 <span class="badge" id="hero-pos">BTN</span>
                 <span class="badge stack" id="hero-stack">10 BB</span>
             </div>
+
+            <!-- Visual 8-Max Poker Table -->
+            <div class="poker-oval" id="poker-oval"></div>
             
             <p class="action-prompt" id="action-prompt">Folded to you on the Button.</p>
             
@@ -58,6 +97,10 @@
                 <strong>GTO Threshold for this spot:</strong>
                 <p id="threshold-text"></p>
             </div>
+
+            <!-- Visual 13x13 Hand Range Matrix -->
+            <div id="range-chart-container"></div>
+            
             <button class="btn next" onclick="nextHand()">Next Hand →</button>
         </div>
     </div>
