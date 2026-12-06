@@ -148,8 +148,42 @@ function renderPokerTable(scenario) {
 }
 
 
+function formatPokerShorthand(scenario) {
+    let text = scenario.prompt;
+
+    // 1. Condense common tournament prefixes & phrases into clean shorthand
+    text = text
+        .replace(/Stone Money Bubble!\s*/gi, '<span class="tag-icm">BUBBLE</span> ')
+        .replace(/Final Table Bubble \(10 left, 9 make FT\)\.\s*/gi, '<span class="tag-icm">FT BUBBLE</span> ')
+        .replace(/Final Table \(([^)]+)\)\.\s*/gi, '<span class="tag-icm">FT ($1)</span> ')
+        .replace(/First to act (\w+) \(8-handed\) with (\d+ BB)\./gi, 'First to act: <strong>Hero $1</strong> ($2)')
+        .replace(/Folded to you (?:on the |in the |in )?(\w+)(?: \([^)]+\))? with (\d+ BB)\./gi, 'F to <strong>Hero $1</strong> ($2)')
+        .replace(/Folded to you (?:on the |in the |in )?(\w+) \((\d+ BB)[^)]*\)\./gi, 'F to <strong>Hero $1</strong> ($2)')
+        .replace(/You are (?:on the |in the |in )?(\w+) with (\d+ BB)\./gi, '<strong>Hero $1</strong> ($2)')
+        .replace(/min-raises(?: \w+)? to (\d+ BB)/gi, 'RFI $1')
+        .replace(/shoves All-In|goes All-In/gi, 'SHOVES')
+        .replace(/open-limps for (\d+ BB)/gi, 'LIMP $1')
+        .replace(/Folded to/gi, 'F to')
+        .replace(/\.\s+/g, '; ')
+        .replace(/\.$/, '')
+        .replace(/(\d+)\s+BB/g, '$1BB');
+
+    // 2. Standardize full position names to crisp 2-3 letter codes & bold them
+    const shortPos = {
+        "Lojack": "LJ", "Hijack": "HJ", "Cutoff": "CO",
+        "Button": "BTN", "Small Blind": "SB", "Big Blind": "BB"
+    };
+    Object.keys(shortPos).forEach(full => {
+        text = text.replace(new RegExp(`\\b${full}\\b`, 'g'), shortPos[full]);
+    });
+
+    text = text.replace(/\b(UTG\+1|UTG|LJ|HJ|CO|BTN|SB|BB)\b/g, '<strong>$1</strong>');
+    return text;
+}
+
 function nextHand() {
     document.getElementById('feedback-box').classList.add('hidden');
+    document.getElementById('range-chart-container').innerHTML = "";
     document.getElementById('action-buttons').classList.remove('hidden');
 
     const stackFilter = document.getElementById('stack-select').value;
@@ -178,14 +212,14 @@ function nextHand() {
     document.getElementById('hero-pos').innerText = currentScenario.position;
     renderPokerTable(currentScenario);
     document.getElementById('hero-stack').innerText = `${currentScenario.stack} BB`;
-    const formattedPrompt = currentScenario.prompt.replace(/\b(UTG|LJ|Lojack|HJ|Hijack|CO|Cutoff|BTN|Button|SB|Small Blind|BB|Big Blind)\b/g, '<strong>$1</strong>');
-    document.getElementById('action-prompt').innerHTML = formattedPrompt;
+    document.getElementById('action-prompt').innerHTML = formatPokerShorthand(currentScenario);
     document.getElementById('hero-hand').innerHTML = hand.html;
 
     // Show/hide buttons relevant to the scenario
     document.getElementById('btn-call').style.display = currentScenario.availableActions.includes('CALL') ? 'block' : 'none';
     document.getElementById('btn-raise').style.display = currentScenario.availableActions.includes('RAISE') ? 'block' : 'none';
 }
+
 
 function renderRangeChart(scenario, playedHand) {
     const container = document.getElementById('range-chart-container');

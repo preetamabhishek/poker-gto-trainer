@@ -132,9 +132,9 @@ select {
 
 .threshold-box {
     background: #0f172a;
-    padding: 10px;
+    padding: 12px;
     border-radius: 8px;
-    margin-top: 12px;
+    margin-top: 16px;
     font-size: 0.9rem;
     color: #94a3b8;
 }

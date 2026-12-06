@@ -210,5 +210,185 @@ const GTO_SCENARIOS = [
             CALL: "You are getting over 5-to-1 pot odds closing the action. Small pairs and suited connectors have huge implied odds multiway.",
             FOLD: "In a multiway pot out of position, weak offsuit hands (like K9o, Q9o, or A7o) get dominated easily—let them go."
         }
+    },
+    // ==========================================
+    // ICM / FINAL TABLE BUBBLE SCENARIOS
+    // ==========================================
+    {
+        id: "15bb_icm_bubble_bb_vs_btn",
+        stack: 15,
+        mode: "ICM",
+        position: "BB",
+        prompt: "Stone Money Bubble! Chip Leader on BTN (45 BB) shoves All-In. Two micro-stacks have 3 BB. You are in the BB with 15 BB.",
+        availableActions: ["FOLD", "CALL"],
+        shoveRange: [],
+        callRange: ["QQ+", "AKs"],
+        raiseRange: [],
+        thresholdText: "ICM Bubble Call (~2.5%): QQ+, AKs ONLY. (In Chip-EV you would call ~25% including 66+, A9s+, ATo+, KQs).",
+        explanations: {
+            CALL: "Only QQ+ and AKs have enough raw equity to risk busting right before the money when two 3 BB short stacks are about to blind out.",
+            FOLD: "Massive ICM discipline! Normally 99, TT, JJ, AQo, or AKo are snap-calls at 15 BB, but busting on the bubble costs huge equity when two micro-stacks are hanging on."
+        }
+    },
+    {
+        id: "25bb_icm_bubble_med_vs_cl",
+        stack: 25,
+        mode: "ICM",
+        position: "HJ",
+        prompt: "Stone Money Bubble! Chip Leader UTG (60 BB) min-raises to 2 BB. Two players have 2 BB. You are in HJ with 25 BB.",
+        availableActions: ["FOLD", "CALL", "RAISE", "SHOVE"],
+        shoveRange: ["QQ+", "AKs"],
+        raiseRange: ["KK+"],
+        callRange: ["TT", "JJ", "AQs", "AKo"],
+        thresholdText: "ICM Bubble Strategy: Only 3-bet/shove QQ+ & AKs. Flat call TT-JJ, AQs, AKo to pot-control. Fold everything else.",
+        explanations: {
+            SHOVE: "On the stone money bubble with two 2 BB stacks about to blind out, only QQ+ and AKs can risk playing for stacks against the Chip Leader.",
+            RAISE: "With KK and AA, a small 3-bet induces the Chip Leader to bluff-shove while keeping your tournament life completely safe.",
+            CALL: "Hands like TT, JJ, AQs, and AKo are too strong to fold, but flat-calling in position keeps the pot small so you don't bubble against AA/KK.",
+            FOLD: "Against a Chip Leader abusing the stone money bubble, medium pairs (22-99) and suited connectors are bubble traps—fold your way into the money!"
+        }
+    },
+    {
+        id: "25bb_icm_ft_btn_bully",
+        stack: 25,
+        mode: "ICM",
+        position: "BTN",
+        prompt: "Final Table Bubble (10 left, 9 make FT). You are Chip Leader on BTN (25 BB). SB (14 BB) and BB (16 BB) are medium stacks.",
+        availableActions: ["FOLD", "RAISE", "SHOVE"],
+        shoveRange: ["22+", "A2s+", "A2o+", "K2s+", "K6o+", "Q4s+", "Q8o+", "J6s+", "J8o+", "T6s+", "T8o+", "96s+", "98o", "86s+", "75s+", "65s", "54s"],
+        raiseRange: [],
+        thresholdText: "ICM Bully Shove (~55% of hands): 22+, Any Ace, K2s+, K6o+, Q4s+, Q8o+, J6s+, suited connectors.",
+        explanations: {
+            SHOVE: "Maximum ICM pressure! Because SB and BB have medium stacks and cannot call off without risking a catastrophic Final Table bubble bust, you can profitably shove over half the deck.",
+            FOLD: "Even when abusing the Final Table bubble as chip leader, bottom-of-the-barrel offsuit trash (like 83o or J3o) lacks blocker value—save your chips for the next hand."
+        }
+    },
+    {
+        id: "15bb_icm_ft_bubble_reshove",
+        stack: 15,
+        mode: "ICM",
+        position: "BTN",
+        prompt: "Final Table Bubble (10 left, 9 make FT). Chip Leader in CO (55 BB) min-raises to 2 BB. You are on BTN with 15 BB.",
+        availableActions: ["FOLD", "CALL", "SHOVE"],
+        shoveRange: ["88+", "AJs+", "AQo+"],
+        callRange: ["KQs", "AQs"],
+        raiseRange: [],
+        thresholdText: "ICM Re-Shove (~5.5%): 88+, AJs+, AQo+. Fold 66-77, A9s-ATs, ATo-AJo (all Chip-EV re-shoves!).",
+        explanations: {
+            SHOVE: "Even though Chip Leader is opening wide, busting 10th on the Final Table bubble carries a massive risk premium. Only 88+, AJs+, and AQo+ are strong enough to re-jam.",
+            CALL: "In rare spots where you want to realize equity in position without risking your entire 15 BB preflop on the FT bubble, KQs can flat cautiously.",
+            FOLD: "Crucial ICM adjustment! Normally 66, 77, ATo, and AJo are slam-dunk 15 BB re-shoves against a Cutoff open, but right on the FT bubble they lose tournament equity."
+        }
+    },
+    {
+        id: "10bb_icm_ft_utg_shove",
+        stack: 10,
+        mode: "ICM",
+        position: "UTG",
+        prompt: "Final Table (6 left, big pay jumps). First to act UTG with 10 BB. Two other players have 4 BB and 5 BB.",
+        availableActions: ["FOLD", "SHOVE"],
+        shoveRange: ["77+", "AJs+", "AQo+", "KQs"],
+        callRange: [],
+        raiseRange: [],
+        thresholdText: "ICM UTG Shove (~7.5%): 77+, AJs+, AQo+, KQs. (In Chip-EV you would shove 55+, A8s+, ATo+, KTs+).",
+        explanations: {
+            SHOVE: "With two micro-stacks (4 BB and 5 BB) about to bust and ladder you up two pay jumps, you must tighten your UTG shove to 77+, AJs+, AQo+, and KQs.",
+            FOLD: "Disciplined ICM fold! Hands like 55, 66, A9s, or ATo are profitable shoves in Chip-EV, but at a Final Table with two 4-5 BB stacks, busting in 6th is too costly."
+        }
+    },
+    {
+        id: "10bb_icm_ft_co_vs_hj_shove",
+        stack: 10,
+        mode: "ICM",
+        position: "CO",
+        prompt: "Final Table (6 left). HJ (22 BB) shoves All-In. Two players behind you have 5 BB. You are in the CO with 10 BB.",
+        availableActions: ["FOLD", "CALL"],
+        shoveRange: [],
+        callRange: ["TT+", "AQs+", "AKo"],
+        raiseRange: [],
+        thresholdText: "ICM Re-Call (~4.5%): TT+, AQs+, AKo. Fold 77-99, AJs, AQo, KQs.",
+        explanations: {
+            CALL: "With 10 BB and two 5 BB stacks waiting to ladder you up, TT+, AQs+, and AKo are the only hands strong enough to risk busting in 6th place.",
+            FOLD: "In a normal spot at 10 BB, 88, 99, AQo, and AJs are easy calls. Here, laddering past the two 5 BB stacks makes folding the higher-dollar play."
+        }
+    },
+    {
+        id: "15bb_icm_ft_sb_vs_co",
+        stack: 15,
+        mode: "ICM",
+        position: "SB",
+        prompt: "Final Table (5 left, big pay jumps). CO (35 BB) shoves All-In. BTN has 4 BB, BB has 6 BB. You are in the SB with 15 BB.",
+        availableActions: ["FOLD", "CALL"],
+        shoveRange: [],
+        callRange: ["JJ+", "AKs", "AKo"],
+        raiseRange: [],
+        thresholdText: "ICM Call (~3.5%): JJ+, AK. Fold medium pairs (77-TT) and AQo/AJs.",
+        explanations: {
+            CALL: "With two shorter stacks (4 BB and 6 BB) likely to bust before you and ladder you up two pay jumps, you can only risk your stack with JJ+ and AK.",
+            FOLD: "Great ICM fold. Even strong hands like TT, 99, or AQo are massive chip-EV calls here, but under Final Table pay-jump pressure they become clear folds."
+        }
+    },
+    {
+        id: "15bb_icm_ft_sb_cover_bb",
+        stack: 15,
+        mode: "ICM",
+        position: "SB",
+        prompt: "Final Table (5 left). Folded to you in SB (28 BB effective, 15 BB vs BB). You cover BB (15 BB), and BTN has 5 BB.",
+        availableActions: ["FOLD", "RAISE", "SHOVE"],
+        shoveRange: ["22+", "A2s+", "A2o+", "K2s+", "K4o+", "Q2s+", "Q7o+", "J4s+", "J8o+", "T6s+", "T8o+", "96s+", "98o", "85s+", "75s+", "64s+", "54s"],
+        raiseRange: [],
+        thresholdText: "ICM Cover Shove (~65% of hands): 22+, Any Ace, K2s+, K4o+, Q2s+, Q7o+, J4s+, suited connectors.",
+        explanations: {
+            SHOVE: "Because you cover the Big Blind and a 5 BB short stack is still alive, BB can practically only call TT+/AQ+. You can profitably shove ~65% of hands to print free chips!",
+            FOLD: "Even when putting maximum ICM pressure on a covered Big Blind, bottom-of-the-deck disconnected junk like 72o or 93o should still be folded."
+        }
+    },
+    {
+        id: "25bb_icm_ft_call_reshove",
+        stack: 25,
+        mode: "ICM",
+        position: "CO",
+        prompt: "Final Table (4 left, huge pay jumps). You (25 BB) min-raise CO to 2 BB. SB (14 BB) 3-bet shoves All-In. BB has 6 BB.",
+        availableActions: ["FOLD", "CALL"],
+        shoveRange: [],
+        callRange: ["TT+", "AQs+", "AKo"],
+        raiseRange: [],
+        thresholdText: "ICM Call-Off (~4.5%): TT+, AQs+, AKo. Fold 77-99, AJs, AQo, KQs after min-raising.",
+        explanations: {
+            CALL: "After min-raising 2 BB, you are getting decent pot odds, but with a 6 BB short stack at the table and massive 4-handed pay jumps, only TT+, AQs+, and AKo can call off.",
+            FOLD: "Great discipline! In Chip-EV, min-raise/folding 88, 99, AQo, or AJs against a 14 BB shove is a mistake—but with a 6 BB short stack in 4-handed ICM, folding saves huge money."
+        }
+    },
+    {
+        id: "10bb_icm_ft_sb_shove_vs_bb",
+        stack: 10,
+        mode: "ICM",
+        position: "SB",
+        prompt: "Final Table (4 left, huge pay jumps). Folded to you in SB (10 BB). BB has 11 BB, while BTN has 3 BB.",
+        availableActions: ["FOLD", "SHOVE"],
+        shoveRange: ["22+", "A2s+", "A2o+", "K2s+", "K4o+", "Q2s+", "Q7o+", "J4s+", "J8o+", "T6s+", "T8o+", "96s+", "98o", "85s+", "75s+", "64s+", "54s"],
+        callRange: [],
+        thresholdText: "ICM Shove (~65% of hands): 22+, Any Ace, Any King (K4o+), Q2s+, Q7o+, J4s+, suited connectors.",
+        explanations: {
+            SHOVE: "Because BB covers you by just 1 BB and BTN only has 3 BB, BB is handcuffed and can practically only call JJ+/AK. You can jam ~65% of hands profitably!",
+            FOLD: "Even when BB is in a tight ICM vise, complete disconnected junk like 72o or 93o should still be folded."
+        }
+    },
+    {
+        id: "10bb_icm_ft_3handed_bb_call",
+        stack: 10,
+        mode: "ICM",
+        position: "BB",
+        prompt: "Final Table (3-Handed, massive pay jump to 2nd). SB (22 BB) shoves All-In. BTN has 4 BB. You are in BB with 10 BB.",
+        availableActions: ["FOLD", "CALL"],
+        shoveRange: [],
+        callRange: ["55+", "A7s+", "A9o+", "KJs+", "KQo"],
+        raiseRange: [],
+        thresholdText: "ICM 3-Handed BB Call (~14%): 55+, A7s+, A9o+, KJs+, KQo. (In Chip-EV you would call ~42% including 22+, any Ace, K8o+).",
+        explanations: {
+            CALL: "SB is shoving almost any two cards to abuse the pay jump, so 55+, A7s+, A9o+, and KJs+ are strong enough to call off and double up.",
+            FOLD: "Even though SB is shoving super wide, busting 3rd while BTN sits on 4 BB costs massive prize equity—tighten up and fold weak Aces (A2o-A8o) and small pairs (22-44)."
+        }
     }
+
 ];
