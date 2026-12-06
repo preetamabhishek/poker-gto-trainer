@@ -187,16 +187,19 @@ function nextHand() {
     document.getElementById('action-buttons').classList.remove('hidden');
 
     const stackFilter = document.getElementById('stack-select').value;
+    const posFilter = document.getElementById('pos-select').value;
     const modeFilter = document.getElementById('mode-select').value;
 
     // Filter scenarios based on user dropdowns
     const filtered = GTO_SCENARIOS.filter(s => {
         const stackMatch = (stackFilter === 'all') || (s.stack.toString() === stackFilter);
+        const posMatch = (posFilter === 'all') || (s.position === posFilter);
         const modeMatch = (modeFilter === 'all') || (s.mode === modeFilter);
-        return stackMatch && modeMatch;
+        return stackMatch && posMatch && modeMatch;
     });
 
-    const pool = filtered.length > 0 ? filtered : GTO_SCENARIOS;
+    const hasExactMatch = filtered.length > 0;
+    const pool = hasExactMatch ? filtered : GTO_SCENARIOS;
     currentScenario = pool[Math.floor(Math.random() * pool.length)];
 
     // Bias hand generation 60% of the time toward playable/borderline hands so you don't just fold 72o all day
@@ -212,14 +215,15 @@ function nextHand() {
     document.getElementById('hero-pos').innerText = currentScenario.position;
     renderPokerTable(currentScenario);
     document.getElementById('hero-stack').innerText = `${currentScenario.stack} BB`;
-    document.getElementById('action-prompt').innerHTML = formatPokerShorthand(currentScenario);
+
+    const fallbackPrefix = hasExactMatch ? "" : '<span class="tag-icm">No exact match — random</span> ';
+    document.getElementById('action-prompt').innerHTML = fallbackPrefix + formatPokerShorthand(currentScenario);
     document.getElementById('hero-hand').innerHTML = hand.html;
 
     // Show/hide buttons relevant to the scenario
     document.getElementById('btn-call').style.display = currentScenario.availableActions.includes('CALL') ? 'block' : 'none';
     document.getElementById('btn-raise').style.display = currentScenario.availableActions.includes('RAISE') ? 'block' : 'none';
 }
-
 
 function renderRangeChart(scenario, playedHand) {
     const container = document.getElementById('range-chart-container');
@@ -290,6 +294,7 @@ function submitAnswer(userChoice) {
 
 // Reload hand if filters change
 document.getElementById('stack-select').addEventListener('change', nextHand);
+document.getElementById('pos-select').addEventListener('change', nextHand);
 document.getElementById('mode-select').addEventListener('change', nextHand);
 
 function toggleStats() {

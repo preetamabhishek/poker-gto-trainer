@@ -5,6 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>GTO Push/Fold Trainer</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/svg+xml" href="icon.svg">
+    <link rel="apple-touch-icon" href="icon.svg">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
 </head>
 <body>
     <div class="app-container">
@@ -49,22 +55,35 @@
 
 
         <!-- Filters -->
+                <!-- Filters -->
         <div class="controls">
             <select id="stack-select">
-                <option value="all">All Stacks (10, 15, 25 BB)</option>
-                <option value="10">10 BB or less</option>
-                <option value="15">~15 BB</option>
+                <option value="all">All Stacks</option>
+                <option value="10">10 BB</option>
+                <option value="15">15 BB</option>
                 <option value="25">25 BB</option>
             </select>
 
+            <select id="pos-select">
+                <option value="all">All Pos</option>
+                <option value="UTG">UTG</option>
+                <option value="LJ">LJ</option>
+                <option value="HJ">HJ</option>
+                <option value="CO">CO</option>
+                <option value="BTN">BTN</option>
+                <option value="SB">SB</option>
+                <option value="BB">BB</option>
+            </select>
+
             <select id="mode-select">
-                <option value="all">All Scenarios</option>
-                <option value="RFI">Folded to You (RFI)</option>
-                <option value="VS_OPEN">Facing an Open Raise</option>
-                <option value="VS_LIMP">Facing a Limper</option>
-                <option value="ICM">ICM / Final Table Bubble</option>
+                <option value="all">All Modes</option>
+                <option value="RFI">RFI</option>
+                <option value="VS_OPEN">vs Open</option>
+                <option value="VS_LIMP">vs Limp</option>
+                <option value="ICM">ICM / FT</option>
             </select>
         </div>
+
 
         <!-- Poker Table Scenario Box -->
         <div class="table-card">

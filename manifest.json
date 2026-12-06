@@ -1,0 +1,18 @@
+{
+  "name": "GTO Push/Fold Trainer",
+  "short_name": "GTO Trainer",
+  "description": "Mobile GTO Push/Fold & ICM Poker Trainer",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#12151c",
+  "theme_color": "#12151c",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
